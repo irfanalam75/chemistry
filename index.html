@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="en" class="h-full">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chemistry Lab Experiments</title>
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+    <script src="/_sdk/element_sdk.js"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0)
+            }
+
+            50% {
+                transform: translateY(-8px)
+            }
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        .anim-float {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .anim-fade {
+            animation: fadeUp 0.6s ease-out both;
+        }
+
+        .anim-fade-d1 {
+            animation-delay: 0.1s;
+        }
+
+        .anim-fade-d2 {
+            animation-delay: 0.2s;
+        }
+
+        .anim-fade-d3 {
+            animation-delay: 0.3s;
+        }
+
+        .anim-fade-d4 {
+            animation-delay: 0.4s;
+        }
+
+        .anim-fade-d5 {
+            animation-delay: 0.5s;
+        }
+
+        .anim-fade-d6 {
+            animation-delay: 0.6s;
+        }
+
+        .experiment-card {
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .experiment-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .tab-btn.active {
+            border-bottom: 3px solid;
+        }
+
+        .step-line {
+            width: 2px;
+            min-height: 24px;
+        }
+
+        .modal-overlay {
+            transition: opacity 0.3s;
+        }
+
+        .modal-content {
+            transition: transform 0.3s, opacity 0.3s;
+        }
+
+        .bubble {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.08;
+        }
+    </style>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+    </style>
+    <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+</head>
+
+<body class="h-full">
+    <div id="app" class="w-full h-full overflow-auto" style="background:#0b1120;">
+        <!-- Hero Section -->
+        <header class="relative overflow-hidden"
+            style="background: linear-gradient(135deg, #0b1120 0%, #132244 50%, #1a3355 100%);">
+            <div class="bubble" style="width:300px;height:300px;top:-50px;right:-80px;background:#22d3ee;"></div>
+            <div class="bubble" style="width:200px;height:200px;bottom:-40px;left:10%;background:#a78bfa;"></div>
+            <div class="bubble" style="width:150px;height:150px;top:30%;left:60%;background:#34d399;"></div>
+            <nav class="relative z-10 flex items-center justify-between px-6 py-4 max-w-6xl mx-auto">
+                <div class="flex items-center gap-2">
+                    <span class="text-2xl">⚗️</span> <span id="nav-title" class="text-lg font-semibold"
+                        style="color:#e2e8f0;">ChemLab</span>
+                </div>
+                <div class="hidden md:flex gap-6 text-sm" style="color:#94a3b8;">
+                    <a href="#experiments" class="hover:text-cyan-400 transition-colors cursor-pointer">Experiments</a>
+                    <a href="#safety" class="hover:text-cyan-400 transition-colors cursor-pointer">Safety</a> <a
+                        href="#about" class="hover:text-cyan-400 transition-colors cursor-pointer">About</a>
+                </div>
+            </nav>
+            <div class="relative z-10 text-center px-6 pt-12 pb-20 max-w-3xl mx-auto">
+                <div class="anim-fade inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium mb-6 mono"
+                    style="background:rgba(34,211,238,0.12);color:#22d3ee;border:1px solid rgba(34,211,238,0.2);">
+                    <span class="w-2 h-2 rounded-full" style="background:#22d3ee;"></span> 12 Interactive Experiments
+                </div>
+                <h1 id="hero-title"
+                    class="anim-fade anim-fade-d1 text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-4"
+                    style="color:#f1f5f9;">Chemistry Lab<br><span style="color:#22d3ee;">Experiments</span></h1>
+                <p id="hero-subtitle" class="anim-fade anim-fade-d2 text-lg md:text-xl mb-8" style="color:#94a3b8;">
+                    Explore, Learn, Discover</p><a href="#experiments"
+                    class="anim-fade anim-fade-d3 inline-flex items-center gap-2 px-6 py-3 rounded-lg font-medium transition-all hover:scale-105"
+                    style="background:#22d3ee;color:#0b1120;"> <i data-lucide="flask-conical"
+                        style="width:18px;height:18px;"></i> Browse Experiments </a>
+            </div>
+        </header><!-- Category Tabs -->
+        <section id="experiments" class="max-w-6xl mx-auto px-6 pt-12">
+            <div id="tab-bar" class="flex gap-1 overflow-x-auto pb-2 mb-8 border-b" style="border-color:#1e293b;">
+                <button onclick="filterExperiments('all')"
+                    class="tab-btn active whitespace-nowrap px-4 py-2 text-sm font-medium rounded-t transition-colors"
+                    style="color:#22d3ee;border-color:#22d3ee;" data-cat="all">All</button> <button
+                    onclick="filterExperiments('acid-base')"
+                    class="tab-btn whitespace-nowrap px-4 py-2 text-sm font-medium rounded-t transition-colors"
+                    style="color:#94a3b8;" data-cat="acid-base">Acid-Base</button> <button
+                    onclick="filterExperiments('organic')"
+                    class="tab-btn whitespace-nowrap px-4 py-2 text-sm font-medium rounded-t transition-colors"
+                    style="color:#94a3b8;" data-cat="organic">Organic</button> <button
+                    onclick="filterExperiments('thermo')"
+                    class="tab-btn whitespace-nowrap px-4 py-2 text-sm font-medium rounded-t transition-colors"
+                    style="color:#94a3b8;" data-cat="thermo">Thermochemistry</button> <button
+                    onclick="filterExperiments('electrochemistry')"
+                    class="tab-btn whitespace-nowrap px-4 py-2 text-sm font-medium rounded-t transition-colors"
+                    style="color:#94a3b8;" data-cat="electrochemistry">Electrochemistry</button>
+            </div>
+            <div id="experiments-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 pb-12"></div>
+        </section><!-- Interactive Experiments Section -->
+        <section class="px-6 py-12 max-w-6xl mx-auto">
+            <h2 class="text-2xl md:text-3xl font-bold mb-2" style="color:#f1f5f9;">🎮 Try Interactive Experiments</h2>
+            <p class="text-sm mb-8" style="color:#94a3b8;">Perform real chemistry simulations right here on your screen!
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6"><!-- pH Calculator -->
+                <div class="rounded-xl p-6" style="background:#132244;border:1px solid #1e293b;">
+                    <div class="flex items-center gap-2 mb-4">
+                        <span class="text-2xl">🧪</span>
+                        <h3 class="font-semibold" style="color:#f1f5f9;">pH Calculator</h3>
+                    </div>
+                    <p class="text-xs mb-4" style="color:#94a3b8;">Calculate pH from H⁺ concentration</p>
+                    <div class="space-y-3">
+                        <div>
+                            <label class="text-xs block mb-1" style="color:#cbd5e1;">H⁺ Concentration (M)</label> <input
+                                type="number" id="ph-input" placeholder="e.g., 0.001"
+                                class="w-full px-3 py-2 rounded text-sm"
+                                style="background:#0f172a;color:#f1f5f9;border:1px solid #1e293b;" step="0.0001"
+                                min="0.00001" max="1">
+                        </div><button onclick="calculatePH()"
+                            class="w-full px-3 py-2 rounded font-medium text-sm transition-all hover:scale-105"
+                            style="background:#22d3ee;color:#0b1120;">Calculate pH</button>
+                        <div id="ph-result" class="hidden p-3 rounded text-sm"
+                            style="background:rgba(34,211,238,0.1);border:1px solid rgba(34,211,238,0.2);color:#22d3ee;">
+                        </div>
+                    </div>
+                </div><!-- Molarity Calculator -->
+                <div class="rounded-xl p-6" style="background:#132244;border:1px solid #1e293b;">
+                    <div class="flex items-center gap-2 mb-4">
+                        <span class="text-2xl">⚖️</span>
+                        <h3 class="font-semibold" style="color:#f1f5f9;">Molarity Calculator</h3>
+                    </div>
+                    <p class="text-xs mb-4" style="color:#94a3b8;">Calculate molarity from moles and volume</p>
+                    <div class="space-y-3">
+                        <div>
+                            <label class="text-xs block mb-1" style="color:#cbd5e1;">Moles (mol)</label> <input
+                                type="number" id="moles-input" placeholder="e.g., 2"
+                                class="w-full px-3 py-2 rounded text-sm"
+                                style="background:#0f172a;color:#f1f5f9;border:1px solid #1e293b;" step="0.1" min="0">
+                        </div>
+                        <div>
+                            <label class="text-xs block mb-1" style="color:#cbd5e1;">Volume (L)</label> <input
+                                type="number" id="volume-input" placeholder="e.g., 1"
+                                class="w-full px-3 py-2 rounded text-sm"
+                                style="background:#0f172a;color:#f1f5f9;border:1px solid #1e293b;" step="0.1"
+                                min="0.01">
+                        </div><button onclick="calculateMolarity()"
+                            class="w-full px-3 py-2 rounded font-medium text-sm transition-all hover:scale-105"
+                            style="background:#a78bfa;color:#0b1120;">Calculate Molarity</button>
+                        <div id="molarity-result" class="hidden p-3 rounded text-sm"
+                            style="background:rgba(167,139,250,0.1);border:1px solid rgba(167,139,250,0.2);color:#c4b5fd;">
+                        </div>
+                    </div>
+                </div><!-- Density Simulator -->
+                <div class="rounded-xl p-6" style="background:#132244;border:1px solid #1e293b;">
+                    <div class="flex items-center gap-2 mb-4">
+                        <span class="text-2xl">💧</span>
+                        <h3 class="font-semibold" style="color:#f1f5f9;">Density Simulator</h3>
+                    </div>
+                    <p class="text-xs mb-4" style="color:#94a3b8;">Visualize how liquids layer by density</p>
+                    <div class="space-y-3">
+                        <div id="density-container" class="h-40 rounded border flex flex-col justify-end"
+                            style="background:#0f172a;border-color:#1e293b;overflow:hidden;">
+                            <div id="density-liquid1" class="w-full transition-all duration-300"
+                                style="background:#ff6b6b;height:0%;opacity:0.7;"></div>
+                            <div id="density-liquid2" class="w-full transition-all duration-300"
+                                style="background:#4ecdc4;height:0%;opacity:0.7;"></div>
+                            <div id="density-liquid3" class="w-full transition-all duration-300"
+                                style="background:#ffd93d;height:0%;opacity:0.7;"></div>
+                        </div><button onclick="simulateDensity()"
+                            class="w-full px-3 py-2 rounded font-medium text-sm transition-all hover:scale-105"
+                            style="background:#34d399;color:#0b1120;">Mix Liquids</button>
+                        <p id="density-text" class="text-xs text-center" style="color:#94a3b8;"></p>
+                    </div>
+                </div>
+            </div>
+        </section><!-- Safety Section -->
+        <section id="safety" class="px-6 py-16" style="background:#0f172a;">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-2xl md:text-3xl font-bold mb-2 text-center" style="color:#f1f5f9;">🛡️ Lab Safety
+                    Guidelines</h2>
+                <p class="text-center mb-10 text-sm" style="color:#64748b;">Always follow proper safety protocols</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="rounded-xl p-5 text-center" style="background:#132244;border:1px solid #1e293b;">
+                        <span class="text-3xl block mb-3">🥽</span>
+                        <h3 class="font-semibold text-sm mb-1" style="color:#e2e8f0;">Wear Goggles</h3>
+                        <p class="text-xs" style="color:#64748b;">Protect eyes from splashes and fumes at all times.</p>
+                    </div>
+                    <div class="rounded-xl p-5 text-center" style="background:#132244;border:1px solid #1e293b;">
+                        <span class="text-3xl block mb-3">🧤</span>
+                        <h3 class="font-semibold text-sm mb-1" style="color:#e2e8f0;">Use Gloves</h3>
+                        <p class="text-xs" style="color:#64748b;">Handle chemicals with appropriate protective gloves.
+                        </p>
+                    </div>
+                    <div class="rounded-xl p-5 text-center" style="background:#132244;border:1px solid #1e293b;">
+                        <span class="text-3xl block mb-3">🔥</span>
+                        <h3 class="font-semibold text-sm mb-1" style="color:#e2e8f0;">Fire Safety</h3>
+                        <p class="text-xs" style="color:#64748b;">Know extinguisher locations and emergency exits.</p>
+                    </div>
+                    <div class="rounded-xl p-5 text-center" style="background:#132244;border:1px solid #1e293b;">
+                        <span class="text-3xl block mb-3">🧪</span>
+                        <h3 class="font-semibold text-sm mb-1" style="color:#e2e8f0;">Label Everything</h3>
+                        <p class="text-xs" style="color:#64748b;">Always label containers with contents and date.</p>
+                    </div>
+                </div>
+            </div>
+        </section><!-- About -->
+        <section id="about" class="px-6 py-16 max-w-3xl mx-auto text-center">
+            <h2 class="text-2xl font-bold mb-3" style="color:#f1f5f9;">About This Lab</h2>
+            <p class="text-sm leading-relaxed" style="color:#94a3b8;">This interactive chemistry lab guide provides
+                step-by-step instructions for common laboratory experiments. Each experiment includes required
+                materials, detailed procedures, safety precautions, and expected observations to help students learn and
+                explore chemistry safely.</p>
+        </section><!-- Footer -->
+        <footer class="px-6 py-8 text-center text-xs" style="color:#475569;border-top:1px solid #1e293b;">
+            <p>⚗️ Chemistry Lab Experiments — Learn Safely, Experiment Boldly</p>
+        </footer><!-- Experiment Detail Modal -->
+        <div id="modal-overlay" class="modal-overlay fixed inset-0 z-50 flex items-center justify-center p-4 hidden"
+            style="background:rgba(0,0,0,0.7);" onclick="closeModal(event)">
+            <div id="modal-content"
+                class="modal-content w-full max-w-2xl max-h-[90%] overflow-auto rounded-2xl p-6 md:p-8"
+                style="background:#132244;border:1px solid #1e293b;" onclick="event.stopPropagation()">
+                <div class="flex items-start justify-between mb-4">
+                    <div>
+                        <span id="modal-emoji" class="text-3xl"></span>
+                        <h2 id="modal-title" class="text-xl font-bold mt-2" style="color:#f1f5f9;"></h2><span
+                            id="modal-badge" class="inline-block mt-1 px-2 py-0.5 rounded text-xs mono"
+                            style="background:rgba(34,211,238,0.12);color:#22d3ee;"></span>
+                    </div><button onclick="closeModal()" class="p-1 rounded-lg hover:bg-white/10 transition-colors"
+                        style="color:#94a3b8;"> <i data-lucide="x" style="width:20px;height:20px;"></i> </button>
+                </div>
+                <p id="modal-desc" class="text-sm mb-6" style="color:#94a3b8;"></p>
+                <div class="mb-6">
+                    <h3 class="text-sm font-semibold mb-3 flex items-center gap-2" style="color:#e2e8f0;"><i
+                            data-lucide="package" style="width:15px;height:15px;color:#a78bfa;"></i> Materials Needed
+                    </h3>
+                    <div id="modal-materials" class="flex flex-wrap gap-2"></div>
+                </div>
+                <div class="mb-6">
+                    <h3 class="text-sm font-semibold mb-3 flex items-center gap-2" style="color:#e2e8f0;"><i
+                            data-lucide="list-ordered" style="width:15px;height:15px;color:#34d399;"></i> Procedure</h3>
+                    <div id="modal-steps"></div>
+                </div>
+                <div class="rounded-xl p-4"
+                    style="background:rgba(234,179,8,0.08);border:1px solid rgba(234,179,8,0.2);">
+                    <h3 class="text-sm font-semibold mb-1 flex items-center gap-2" style="color:#eab308;"><i
+                            data-lucide="alert-triangle" style="width:15px;height:15px;"></i> Safety Note</h3>
+                    <p id="modal-safety" class="text-xs" style="color:#ca8a04;"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        const experiments = [
+            {
+                id: 1, emoji: "🫧", title: "Acid-Base Titration", category: "acid-base",
+                difficulty: "Intermediate", time: "45 min",
+                desc: "Determine the concentration of an unknown acid by neutralizing it with a standard base solution using phenolphthalein indicator.",
+                materials: ["Burette", "Erlenmeyer flask", "NaOH (0.1M)", "HCl (unknown)", "Phenolphthalein", "Distilled water"],
+                steps: ["Rinse the burette with NaOH solution, then fill it to the 0 mL mark.", "Pipette 25 mL of unknown HCl into the Erlenmeyer flask.", "Add 2–3 drops of phenolphthalein indicator to the flask.", "Slowly add NaOH from the burette while swirling the flask.", "Record the volume when a persistent pale pink color appears.", "Calculate the molarity using M₁V₁ = M₂V₂."],
+                safety: "Handle NaOH and HCl with gloves and goggles. Neutralize any spills immediately with water."
+            },
+            {
+                id: 2, emoji: "🌋", title: "Baking Soda Volcano", category: "acid-base",
+                difficulty: "Beginner", time: "15 min",
+                desc: "Create a dramatic fizzing reaction by combining an acid and a base to produce carbon dioxide gas.",
+                materials: ["Baking soda", "Vinegar", "Dish soap", "Food coloring", "Container", "Tray"],
+                steps: ["Place the container on the tray to catch overflow.", "Add 2 tablespoons of baking soda to the container.", "Mix a few drops of dish soap and food coloring with vinegar.", "Pour the vinegar mixture into the container quickly.", "Observe the foaming eruption and gas production."],
+                safety: "Perform on a washable surface. Vinegar can irritate eyes — wear goggles."
+            },
+            {
+                id: 3, emoji: "🔋", title: "Lemon Battery", category: "electrochemistry",
+                difficulty: "Beginner", time: "20 min",
+                desc: "Generate electricity using the chemical energy stored in citrus fruits with two different metal electrodes.",
+                materials: ["Lemons (3–4)", "Copper coins", "Zinc nails", "LED bulb", "Wires with clips", "Voltmeter"],
+                steps: ["Roll each lemon firmly to release the juices inside.", "Insert a copper coin and zinc nail into each lemon, 2 cm apart.", "Connect the copper of one lemon to the zinc of the next using wires.", "Continue the series circuit through all lemons.", "Attach the free ends to an LED and observe it light up.", "Measure voltage with a voltmeter."],
+                safety: "Do not eat lemons after use. Wash hands after handling zinc and copper."
+            },
+            {
+                id: 4, emoji: "🔥", title: "Exothermic Reaction", category: "thermo",
+                difficulty: "Intermediate", time: "30 min",
+                desc: "Measure the heat released when magnesium reacts with hydrochloric acid in a calorimeter setup.",
+                materials: ["Magnesium ribbon", "HCl (1M)", "Calorimeter", "Thermometer", "Balance", "Stopwatch"],
+                steps: ["Weigh 0.1g of magnesium ribbon on the balance.", "Measure 50 mL of HCl into the calorimeter.", "Record the initial temperature of the HCl.", "Add the magnesium ribbon and stir gently.", "Record temperature every 30 seconds for 5 minutes.", "Calculate the enthalpy change using q = mcΔT."],
+                safety: "Mg + HCl produces hydrogen gas — no open flames nearby. Use fume hood."
+            },
+            {
+                id: 5, emoji: "🧊", title: "Endothermic Ice Pack", category: "thermo",
+                difficulty: "Beginner", time: "10 min",
+                desc: "Demonstrate an endothermic reaction by dissolving ammonium nitrate in water and measuring the temperature drop.",
+                materials: ["Ammonium nitrate", "Water", "Zip-lock bag", "Thermometer", "Beaker"],
+                steps: ["Measure the initial temperature of 100 mL of water.", "Pour the water into a zip-lock bag.", "Add 30g of ammonium nitrate to the bag.", "Seal and gently shake to dissolve.", "Measure the final temperature and note the decrease."],
+                safety: "Ammonium nitrate is an oxidizer — keep away from heat sources. Wear gloves."
+            },
+            {
+                id: 6, emoji: "🫐", title: "Cabbage pH Indicator", category: "acid-base",
+                difficulty: "Beginner", time: "25 min",
+                desc: "Create a natural pH indicator from red cabbage juice and test various household solutions.",
+                materials: ["Red cabbage", "Boiling water", "Test tubes", "Various solutions (lemon, soap, vinegar, baking soda)", "Strainer"],
+                steps: ["Chop red cabbage and boil in water for 10 minutes.", "Strain the purple liquid into a container.", "Pour small amounts into separate test tubes.", "Add different household solutions to each tube.", "Observe the color changes: red = acid, green/yellow = base."],
+                safety: "Handle boiling water carefully. Some household cleaners are corrosive."
+            },
+            {
+                id: 7, emoji: "⚡", title: "Electroplating", category: "electrochemistry",
+                difficulty: "Advanced", time: "60 min",
+                desc: "Coat a metal object with a thin layer of copper using electrolysis and a copper sulfate solution.",
+                materials: ["Copper sulfate solution", "Copper electrode", "Metal key", "Battery (6V)", "Wires", "Beaker"],
+                steps: ["Dissolve copper sulfate in warm water to make a saturated solution.", "Clean the metal key thoroughly with sandpaper.", "Connect the copper electrode to the positive terminal.", "Connect the key to the negative terminal.", "Submerge both in the solution and turn on the current.", "Wait 20–30 minutes, then remove and rinse the key."],
+                safety: "Copper sulfate is toxic — do not ingest. Wear gloves and goggles."
+            },
+            {
+                id: 8, emoji: "🧈", title: "Soap Making", category: "organic",
+                difficulty: "Intermediate", time: "50 min",
+                desc: "Create soap through saponification — the reaction of a fat or oil with a strong base (NaOH).",
+                materials: ["Coconut oil", "NaOH (lye)", "Distilled water", "Mold", "Thermometer", "Stick blender"],
+                steps: ["Carefully dissolve NaOH in cold water (exothermic!).", "Heat coconut oil to 40°C.", "Slowly add the lye water to the oil while stirring.", "Blend until the mixture reaches 'trace' (thick pudding consistency).", "Pour into mold and cover with a towel.", "Let cure for 24 hours before unmolding, 4 weeks before use."],
+                safety: "NaOH causes severe burns — full PPE required. Work in a ventilated area."
+            },
+            {
+                id: 9, emoji: "🍬", title: "Sugar Dehydration", category: "organic",
+                difficulty: "Intermediate", time: "15 min",
+                desc: "Watch concentrated sulfuric acid remove water from sugar, creating a dramatic carbon tower.",
+                materials: ["Sugar (sucrose)", "Sulfuric acid (conc.)", "Tall beaker", "Glass stirring rod", "Fume hood"],
+                steps: ["Place 40g of sugar in a tall beaker inside a fume hood.", "Slowly add 20 mL of concentrated sulfuric acid.", "Stir briefly with the glass rod, then step back.", "Observe as the mixture turns black, expands, and rises.", "Note the heat and steam produced by the dehydration."],
+                safety: "TEACHER DEMO ONLY. Concentrated H₂SO₄ is extremely corrosive. Fume hood mandatory."
+            }
+        ];
+
+        const defaultConfig = {
+            site_title: "Chemistry Lab Experiments",
+            hero_subtitle: "Explore, Learn, Discover",
+            background_color: "#0b1120",
+            surface_color: "#132244",
+            text_color: "#94a3b8",
+            primary_action_color: "#22d3ee",
+            secondary_action_color: "#a78bfa",
+            font_family: "Outfit",
+            font_size: 16
+        };
+
+        let currentCategory = 'all';
+
+        function renderCards() {
+            const grid = document.getElementById('experiments-grid');
+            const config = window.elementSdk?.config || defaultConfig;
+            const filtered = currentCategory === 'all' ? experiments : experiments.filter(e => e.category === currentCategory);
+
+            grid.innerHTML = filtered.map((exp, i) => `
+    <div class="experiment-card rounded-xl p-5 cursor-pointer anim-fade" style="background:${config.surface_color};border:1px solid #1e293b;animation-delay:${i * 0.08}s;" onclick="openModal(${exp.id})">
+      <div class="flex items-start justify-between mb-3">
+        <span class="text-2xl anim-float" style="animation-delay:${i * 0.3}s;">${exp.emoji}</span>
+        <span class="text-xs px-2 py-0.5 rounded mono" style="background:rgba(34,211,238,0.1);color:${config.primary_action_color};">${exp.difficulty}</span>
+      </div>
+      <h3 class="font-semibold mb-1" style="color:#f1f5f9;font-size:${config.font_size}px;">${exp.title}</h3>
+      <p class="text-xs mb-3 line-clamp-2" style="color:${config.text_color};">${exp.desc}</p>
+      <div class="flex items-center justify-between">
+        <span class="text-xs flex items-center gap-1" style="color:#64748b;">
+          <i data-lucide="clock" style="width:12px;height:12px;"></i> ${exp.time}
+        </span>
+        <span class="text-xs font-medium flex items-center gap-1" style="color:${config.primary_action_color};">
+          View <i data-lucide="arrow-right" style="width:12px;height:12px;"></i>
+        </span>
+      </div>
+    </div>
+  `).join('');
+            lucide.createIcons();
+        }
+
+        function filterExperiments(cat) {
+            currentCategory = cat;
+            const config = window.elementSdk?.config || defaultConfig;
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                const isActive = btn.dataset.cat === cat;
+                btn.classList.toggle('active', isActive);
+                btn.style.color = isActive ? config.primary_action_color : config.text_color;
+                btn.style.borderColor = isActive ? config.primary_action_color : 'transparent';
+            });
+            renderCards();
+        }
+
+        function openModal(id) {
+            const exp = experiments.find(e => e.id === id);
+            if (!exp) return;
+            const config = window.elementSdk?.config || defaultConfig;
+            document.getElementById('modal-emoji').textContent = exp.emoji;
+            document.getElementById('modal-title').textContent = exp.title;
+            document.getElementById('modal-badge').textContent = `${exp.difficulty} · ${exp.time}`;
+            document.getElementById('modal-desc').textContent = exp.desc;
+            document.getElementById('modal-materials').innerHTML = exp.materials.map(m =>
+                `<span class="text-xs px-2 py-1 rounded" style="background:rgba(167,139,250,0.1);color:${config.secondary_action_color};border:1px solid rgba(167,139,250,0.2);">${m}</span>`
+            ).join('');
+            document.getElementById('modal-steps').innerHTML = exp.steps.map((s, i) => `
+    <div class="flex gap-3 mb-3">
+      <div class="flex flex-col items-center">
+        <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0" style="background:${config.primary_action_color};color:#0b1120;">${i + 1}</span>
+        ${i < exp.steps.length - 1 ? `<div class="step-line flex-1" style="background:#1e293b;"></div>` : ''}
+      </div>
+      <p class="text-sm pb-2" style="color:#cbd5e1;">${s}</p>
+    </div>
+  `).join('');
+            document.getElementById('modal-safety').textContent = exp.safety;
+            document.getElementById('modal-overlay').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeModal(e) {
+            if (e && e.target !== document.getElementById('modal-overlay')) return;
+            document.getElementById('modal-overlay').classList.add('hidden');
+        }
+        if (!arguments.length) closeModal = function (e) {
+            document.getElementById('modal-overlay').classList.add('hidden');
+        };
+
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') document.getElementById('modal-overlay').classList.add('hidden'); });
+
+        // Interactive Experiments Functions
+        function calculatePH() {
+            const concentration = parseFloat(document.getElementById('ph-input').value);
+            if (isNaN(concentration) || concentration <= 0) {
+                document.getElementById('ph-result').innerHTML = '⚠️ Please enter a valid concentration';
+                document.getElementById('ph-result').classList.remove('hidden');
+                return;
+            }
+            const pH = -Math.log10(concentration);
+            const pOH = 14 - pH;
+            const substance = pH < 7 ? 'Acidic' : pH === 7 ? 'Neutral' : 'Basic';
+            document.getElementById('ph-result').innerHTML = `
+    <div class="font-semibold mb-1">pH = ${pH.toFixed(2)} (${substance})</div>
+    <div class="text-xs">pOH = ${pOH.toFixed(2)}</div>
+  `;
+            document.getElementById('ph-result').classList.remove('hidden');
+        }
+
+        function calculateMolarity() {
+            const moles = parseFloat(document.getElementById('moles-input').value);
+            const volume = parseFloat(document.getElementById('volume-input').value);
+            if (isNaN(moles) || isNaN(volume) || moles < 0 || volume <= 0) {
+                document.getElementById('molarity-result').innerHTML = '⚠️ Please enter valid values';
+                document.getElementById('molarity-result').classList.remove('hidden');
+                return;
+            }
+            const molarity = moles / volume;
+            document.getElementById('molarity-result').innerHTML = `
+    <div class="font-semibold">Molarity = ${molarity.toFixed(4)} M</div>
+    <div class="text-xs mt-1">Solution concentration: ${moles} mol in ${volume} L</div>
+  `;
+            document.getElementById('molarity-result').classList.remove('hidden');
+        }
+
+        function simulateDensity() {
+            const densities = [0.8, 1.0, 1.2]; // Relative densities
+            const liquids = ['Alcohol (0.8 g/mL)', 'Water (1.0 g/mL)', 'Syrup (1.2 g/mL)'];
+            const sorted = densities.map((d, i) => ({ density: d, name: liquids[i], index: i })).sort((a, b) => b.density - a.density);
+
+            const totalHeight = 100;
+            const heightPerLiquid = totalHeight / 3;
+
+            sorted.forEach((item, position) => {
+                const el = document.getElementById(`density-liquid${item.index + 1}`);
+                el.style.height = heightPerLiquid + '%';
+            });
+
+            const description = sorted.map(item => `${item.name}`).join(' → ');
+            document.getElementById('density-text').textContent = `Layered by density: ${description}`;
+        }
+
+        function applyConfig(config) {
+            const c = { ...defaultConfig, ...config };
+            const app = document.getElementById('app');
+            app.style.background = c.background_color;
+
+            const heroTitle = document.getElementById('hero-title');
+            heroTitle.innerHTML = `${c.site_title.replace('Experiments', '<br><span style="color:' + c.primary_action_color + '">Experiments</span>')}`;
+            heroTitle.style.fontFamily = `${c.font_family}, Outfit, sans-serif`;
+
+            document.getElementById('hero-subtitle').textContent = c.hero_subtitle;
+            document.getElementById('hero-subtitle').style.color = c.text_color;
+            document.getElementById('nav-title').style.fontFamily = `${c.font_family}, Outfit, sans-serif`;
+
+            document.querySelectorAll('h1,h2,h3,p,span,a,button').forEach(el => {
+                el.style.fontFamily = `${c.font_family}, Outfit, sans-serif`;
+            });
+
+            renderCards();
+        }
+
+        // Init SDK
+        window.elementSdk.init({
+            defaultConfig,
+            onConfigChange: async (config) => applyConfig(config),
+            mapToCapabilities: (config) => ({
+                recolorables: [
+                    { get: () => config.background_color || defaultConfig.background_color, set: v => { config.background_color = v; window.elementSdk.setConfig({ background_color: v }); } },
+                    { get: () => config.surface_color || defaultConfig.surface_color, set: v => { config.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); } },
+                    { get: () => config.text_color || defaultConfig.text_color, set: v => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); } },
+                    { get: () => config.primary_action_color || defaultConfig.primary_action_color, set: v => { config.primary_action_color = v; window.elementSdk.setConfig({ primary_action_color: v }); } },
+                    { get: () => config.secondary_action_color || defaultConfig.secondary_action_color, set: v => { config.secondary_action_color = v; window.elementSdk.setConfig({ secondary_action_color: v }); } }
+                ],
+                borderables: [],
+                fontEditable: { get: () => config.font_family || defaultConfig.font_family, set: v => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); } },
+                fontSizeable: { get: () => config.font_size || defaultConfig.font_size, set: v => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); } }
+            }),
+            mapToEditPanelValues: (config) => new Map([
+                ["site_title", config.site_title || defaultConfig.site_title],
+                ["hero_subtitle", config.hero_subtitle || defaultConfig.hero_subtitle]
+            ])
+        });
+
+        // Initial render
+        renderCards();
+        lucide.createIcons();
+    </script>
+    <script>(function () { function c() { var b = a.contentDocument || a.contentWindow.document; if (b) { var d = b.createElement('script'); d.innerHTML = "window.__CF$cv$params={r:'9f0c3abe877e800d',t:'MTc3Njk0MDYxMC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);"; b.getElementsByTagName('head')[0].appendChild(d) } } if (document.body) { var a = document.createElement('iframe'); a.height = 1; a.width = 1; a.style.position = 'absolute'; a.style.top = 0; a.style.left = 0; a.style.border = 'none'; a.style.visibility = 'hidden'; document.body.appendChild(a); if ('loading' !== document.readyState) c(); else if (window.addEventListener) document.addEventListener('DOMContentLoaded', c); else { var e = document.onreadystatechange || function () { }; document.onreadystatechange = function (b) { e(b); 'loading' !== document.readyState && (document.onreadystatechange = e, c()) } } } })();</script>
+</body>
+
+</html>
